@@ -61,4 +61,4 @@ Cada cambio está en `datos/etiquetas/registro_cambios.csv` y se hace con `pytho
 
 - Tienen **mucho menos recorte** que las 54 anteriores (0,13 % a 2 %). Si cambió la ganancia del grabador, puede afectar las características: hay que tenerlo en cuenta al evaluar.
 - Son más cortas que 60 s.
-- Faltan apiario, colmena y estado en `datos/etiquetas/etiquetas_prueba.csv`.
+- Solo se sabe que son del Valle. El estado está **oculto a propósito**: es una prueba a ciegas (ver `5_evaluacion/prueba_a_ciegas.md`).
