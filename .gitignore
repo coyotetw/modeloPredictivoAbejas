@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.pyc
+.ipynb_checkpoints/
+# Los audios pesan 209 MB: por ahora quedan fuera de git. Sus huellas sí se versionan.
+datos/originales/**/*.WAV
+datos/originales/**/*.wav
+datos/derivados/
