@@ -46,3 +46,19 @@ Cada cambio está en `datos/etiquetas/registro_cambios.csv` y se hace con `pytho
 |---|---|---|
 | 2026-12-21 | Fecha real 21/09/2026 (el reloj del grabador marcaba marzo de 2025) y apiario «Marzo» → por identificar | Los 12 fechados en marzo |
 | 2026-12-21 | Fecha real diciembre de 2026, día a confirmar (el reloj marcaba junio de 2025). Fecha y hora del grabador marcadas como no confiables en las 54 tomas | Los 42 de ManClyd y Chacra 230 |
+
+## Conjunto de prueba del 21/12/2026 (`datos/originales/prueba/`)
+
+5 tomas grabadas el 21/12/2026 (el reloj del grabador marcaba 24/06/2025). **Se guardan aparte y no se usan ni para entrenar ni para elegir el modelo**: sirven para probar el modelo final una sola vez, con colmenas y un día que no vio.
+
+| Archivo | Duración | Nivel | Recorte |
+|---|---|---|---|
+| 24062025195418.WAV | 36,0 s | −13,8 dBFS | 0,007 % |
+| 24062025195603.WAV | 38,5 s | −25,2 dBFS | 0,004 % |
+| 24062025200504.WAV | 54,8 s | −28,0 dBFS | 0,014 % |
+| 24062025201321.WAV | 44,0 s | −20,3 dBFS | 0,032 % |
+| 24062025201550.WAV | 47,4 s | −22,4 dBFS | 0,053 % |
+
+- Tienen **mucho menos recorte** que las 54 anteriores (0,13 % a 2 %). Si cambió la ganancia del grabador, puede afectar las características: hay que tenerlo en cuenta al evaluar.
+- Son más cortas que 60 s.
+- Faltan apiario, colmena y estado en `datos/etiquetas/etiquetas_prueba.csv`.

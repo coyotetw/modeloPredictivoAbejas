@@ -3,6 +3,7 @@
 Uso:
     python scripts/verificar_originales.py            # verifica contra huellas_sha256.csv
     python scripts/verificar_originales.py --generar  # crea huellas_sha256.csv (solo la primera vez)
+    python scripts/verificar_originales.py --agregar  # suma los audios nuevos sin tocar los ya registrados
 """
 import csv, hashlib, sys
 from pathlib import Path
@@ -33,6 +34,14 @@ if "--generar" in sys.argv:
         for p in archivos():
             w.writerow([p.relative_to(ORIG).as_posix(), p.stat().st_size, sha256(p)])
     print(f"Huellas generadas: {len(archivos())} archivos")
+elif "--agregar" in sys.argv:
+    ya = {r["archivo"] for r in csv.DictReader(open(HUELLAS, encoding="utf-8"))}
+    nuevos = [p for p in archivos() if p.relative_to(ORIG).as_posix() not in ya]
+    with open(HUELLAS, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        for p in nuevos:
+            w.writerow([p.relative_to(ORIG).as_posix(), p.stat().st_size, sha256(p)])
+    print(f"Agregados {len(nuevos)} archivos")
 else:
     esperado = {r["archivo"]: r["sha256"] for r in csv.DictReader(open(HUELLAS, encoding="utf-8"))}
     actual = {p.relative_to(ORIG).as_posix(): p for p in archivos()}
