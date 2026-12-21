@@ -10,13 +10,13 @@ Se genera con `python scripts/inventario.py`, sin modificar los originales.
 | Duración total | 56,9 minutos |
 | Duración por toma | de 27,5 s a 105,9 s (mediana 62 s) |
 | Por estado | 50 con reina, 4 sin reina |
-| Por apiario | Chacra230: 19 (3 sin reina) · ManClyd: 23 (0) · «Marzo»: 12 (1) |
+| Por apiario | Chacra230: 19 (3 sin reina) · ManClyd: 23 (0) · por identificar: 12 (1) |
 
 ## Hallazgos
 
 1. **Los dos canales son idénticos** (correlación 1,0 en los 54 archivos): el grabador guarda mono duplicado en estéreo. Se puede trabajar con un solo canal sin perder nada.
 2. **Todos los audios llegan al máximo (0 dBFS) y tienen recorte**: entre 0,13 % y 2,07 % de las muestras están saturadas. Lo más probable es la ganancia automática del grabador. Hay que decidir si afecta a las características (fase 3).
-3. **Dos tomas cortas**: ManClyd C20 (27,5 s, con reina) y «Marzo» C10 (29,1 s, **sin reina**). En la versión anterior se duplicaron para llegar a 60 s; acá no se duplican.
+3. **Dos tomas cortas**: ManClyd C20 (27,5 s, con reina) y C10 del 21/09 (apiario por identificar) (29,1 s, **sin reina**). En la versión anterior se duplicaron para llegar a 60 s; acá no se duplican.
 4. **El desbalance es fuerte**: 4 sin reina contra 50 con reina, y ManClyd no tiene ninguna sin reina.
 
 ## Revisión de etiquetas (`datos/etiquetas/etiquetas_corregidas.csv`)
@@ -27,10 +27,19 @@ Ninguna etiqueta se cambió todavía. Hay 14 filas marcadas para revisar:
 |---|---|---|---|
 | 17062025192518.WAV | Chacra230 C09, sin reina | Sin nombre de colmena: asignada por la hora; la nota cita otro archivo (…192519) | baja |
 | 17062025191220.WAV | Chacra230 C03, sin reina | Se llamaba «Colmena 3 - duda»; confirmada después por el apicultor | media |
-| 12 archivos de marzo | «Marzo» C01 a C10 | «Marzo» es el mes, no el apiario; C01 y C03 se grabaron dos veces | alta (etiqueta) |
+| 12 archivos fechados «18/03/2025» y «19/03/2025» | C01 a C10 | El reloj del grabador estaba mal: son del **21/09/2026** (corregido). Falta el apiario, que se dice en el audio. C01 y C03 se grabaron dos veces | alta (etiqueta) |
 
 Preguntas para el apicultor:
 - ¿La toma de las 19:25:18 del 17/06 es de la colmena 9 de Chacra 230?
 - ¿Cómo y cuándo se confirmó que la colmena 3 de Chacra 230 estaba sin reina?
-- ¿En qué apiario se grabaron las tomas de marzo? ¿Son las mismas colmenas que alguno de los otros dos?
+- ¿Las 12 tomas del 21/09 fueron todas ese día? ¿Son las mismas colmenas que alguno de los otros dos apiarios?
+- Si el reloj del grabador estaba mal en septiembre, ¿las fechas de junio de 2025 son correctas?
 - ¿Se sabe el subtipo de las sin reina (reciente, con celdas reales, obreras ponedoras)?
+
+## Correcciones aplicadas
+
+Cada cambio está en `datos/etiquetas/registro_cambios.csv` y se hace con `python scripts/corregir.py`.
+
+| Fecha | Qué | Archivos |
+|---|---|---|
+| 2026-12-21 | Fecha real 21/09/2026 (el reloj del grabador marcaba marzo de 2025) y apiario «Marzo» → por identificar | Los 12 fechados en marzo |

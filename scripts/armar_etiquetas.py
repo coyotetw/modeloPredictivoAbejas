@@ -7,6 +7,8 @@ import csv, re
 from pathlib import Path
 
 E = Path(__file__).resolve().parent.parent / "datos" / "etiquetas"
+if (E / "registro_cambios.csv").exists() and len(open(E / "registro_cambios.csv", encoding="utf-8").read().splitlines()) > 1:
+    raise SystemExit("Ya hay correcciones en registro_cambios.csv: no se regenera etiquetas_corregidas.csv.")
 filas = list(csv.DictReader(open(E / "etiquetas_originales.csv", encoding="utf-8-sig")))
 
 REVISAR = {
@@ -21,7 +23,7 @@ cuenta = {}
 for r in filas:
     cuenta[(r["apiario"], r["colmena"])] = cuenta.get((r["apiario"], r["colmena"]), 0) + 1
 
-cols = ["archivo", "fecha_hora", "apiario", "colmena", "estado", "estado_original", "confianza_etiqueta",
+cols = ["archivo", "fecha_hora_grabador", "fecha_real", "fuente_fecha", "apiario", "colmena", "estado", "estado_original", "confianza_etiqueta",
         "revisar", "motivo_revision", "problema_audio", "nombre_dado_en_campo", "notas_originales"]
 with open(E / "etiquetas_corregidas.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=cols)
@@ -36,7 +38,8 @@ with open(E / "etiquetas_corregidas.csv", "w", newline="", encoding="utf-8") as 
         if cuenta[(r["apiario"], r["colmena"])] > 1:
             motivos.append("La misma colmena se grabó dos veces (18 y 19 de marzo).")
         w.writerow({
-            "archivo": a, "fecha_hora": r["fecha_hora"], "apiario": r["apiario"], "colmena": r["colmena"],
+            "archivo": a, "fecha_hora_grabador": r["fecha_hora"],
+            "fecha_real": r["fecha_hora"][:10], "fuente_fecha": "reloj del grabador", "apiario": r["apiario"], "colmena": r["colmena"],
             "estado": "sin_reina" if r["estado"].startswith("sin_reina") else "con_reina",
             "estado_original": r["estado"], "confianza_etiqueta": conf,
             "revisar": "sí" if motivos else "no", "motivo_revision": " ".join(motivos),
